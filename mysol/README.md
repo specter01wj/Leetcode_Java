@@ -669,6 +669,7 @@ By Jin Wang
 |946|**Validate Stack Sequences**|Medium|Java/Javascript/Typescript|Done/Done/Done|
 |994|**Rotting Oranges**|Medium|Java/Javascript/Typescript|Done/Done/Done|
 |1004|**Max Consecutive Ones III**|Medium|Java/Javascript/Typescript|Done/Done/Done|
+|1026|**Maximum Difference Between Node and Ancestor**|Medium|Java/Javascript/Typescript|Done/Done/Done|
 |1143|**Longest Common Subsequence**|Medium|Java/Javascript/Typescript|Done/Done/Done|
 |1161|**Maximum Level Sum of a Binary Tree**|Medium|Java/Javascript/Typescript|Done/Done/Done|
 |1208|**Get Equal Substrings Within Budget**|Medium|Java/Javascript/Typescript|Done/Done/Done|
