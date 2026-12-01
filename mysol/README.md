@@ -143,6 +143,7 @@ By Jin Wang
 |520|**Detect Capital**|Easy|Java/Javascript|Done/Done|
 |521|**Longest Uncommon Subsequence I**|Easy|Java/Javascript|Done/Done|
 |541|**Reverse String II**|Easy|Java/Javascript|Done/Done|
+|543|**Diameter of Binary Tree**|Easy|Java/Javascript/Typescript|Done/Done/Done|
 |551|**Student Attendance Record I**|Easy|Java/Javascript|Done/Done|
 |557|**Reverse Words in a String III**|Easy|Java/Javascript/Typescript|Done/Done/Done|
 |561|**Array Partition I**|Easy|Java/Javascript|Done/Done|
