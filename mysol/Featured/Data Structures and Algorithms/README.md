@@ -205,6 +205,7 @@ By Jin Wang
 |111|**Minimum Depth of Binary Tree**|🟢 Easy|Java/Javascript/Typescript|✔/✔/✔|
 |1026|**Maximum Difference Between Node and Ancestor**|🟡 Medium|Java/Javascript/Typescript|✔/✔/✔|
 |543|**Diameter of Binary Tree**|🟢 Easy|Java/Javascript/Typescript|✔/✔/✔|
+|Binary trees - BFS|||||
 
 ---
 
