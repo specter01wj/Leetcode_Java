@@ -202,13 +202,9 @@ By Jin Wang
 | No. | Problem       | Level  | Language  | Completed|
 |:-------:|:--------------|:------:|:---------:|:-------------:|
 |Binary trees - DFS|||||
-|104|**Maximum Depth of Binary Tree**|🟢 Easy|Java/Javascript/Typescript|✔/✔/✔|
-|112|**Path Sum**|🟢 Easy|Java/Javascript/Typescript|✔/✔/✔|
-|1448|**Count Good Nodes in Binary Tree**|🟡 Medium|Java/Javascript/Typescript|✔/✔/✔|
-|100|**Same Tree**|🟢 Easy|Java/Javascript/Typescript|✔/✔/✔|
-|236|**Lowest Common Ancestor of a Binary Tree**|🟡 Medium|Java/Javascript/Typescript|✔/✔/✔|
 |111|**Minimum Depth of Binary Tree**|🟢 Easy|Java/Javascript/Typescript|✔/✔/✔|
 |1026|**Maximum Difference Between Node and Ancestor**|🟡 Medium|Java/Javascript/Typescript|✔/✔/✔|
+|543|**Diameter of Binary Tree**|🟢 Easy|Java/Javascript/Typescript|✔/✔/✔|
 
 ---
 
