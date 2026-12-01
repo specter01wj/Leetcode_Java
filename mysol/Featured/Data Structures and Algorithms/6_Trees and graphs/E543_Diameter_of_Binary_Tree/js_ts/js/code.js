@@ -1,6 +1,6 @@
 
 document.getElementById("title").innerHTML =
-    "1026. Maximum Difference Between Node and Ancestor";
+    "543. Diameter of Binary Tree";
 
 function TreeNode(val = 0, left = null, right = null) {
     this.val = val;
@@ -8,91 +8,86 @@ function TreeNode(val = 0, left = null, right = null) {
     this.right = right;
 }
 
-var maxAncestorDiff = function(root) {
-    if (root === null) {
-        return 0;
-    }
+var diameterOfBinaryTree = function(root) {
+    let diameter = 0;
 
-    function dfs(node, minSoFar, maxSoFar) {
+    function dfs(node) {
         if (node === null) {
-            return maxSoFar - minSoFar;
+            return 0;
         }
 
-        minSoFar = Math.min(minSoFar, node.val);
-        maxSoFar = Math.max(maxSoFar, node.val);
+        let left = dfs(node.left);
+        let right = dfs(node.right);
 
-        let left = dfs(node.left, minSoFar, maxSoFar);
-        let right = dfs(node.right, minSoFar, maxSoFar);
+        diameter = Math.max(diameter, left + right);
 
-        return Math.max(left, right);
+        return Math.max(left, right) + 1;
     }
 
-    return dfs(root, root.val, root.val);
+    dfs(root);
+    return diameter;
 };
 
 let output = "";
 
 // Example 1
-let root1 = new TreeNode(8,
-    new TreeNode(3,
-        new TreeNode(1),
-        new TreeNode(6,
-            new TreeNode(4),
-            new TreeNode(7)
-        )
+let root1 = new TreeNode(1,
+    new TreeNode(2,
+        new TreeNode(4),
+        new TreeNode(5)
     ),
-    new TreeNode(10,
-        null,
-        new TreeNode(14,
-            new TreeNode(13),
-            null
-        )
-    )
+    new TreeNode(3)
 );
 
-output += "<b>Input:</b> root = [8,3,10,1,6,null,14,null,null,4,7,13]<br>";
-output += "<b>Output:</b> " + maxAncestorDiff(root1) + "<br><br>";
+output += "<b>Input:</b> root = [1,2,3,4,5]<br>";
+output += "<b>Output:</b> " + diameterOfBinaryTree(root1) + "<br><br>";
 
 // Example 2
 let root2 = new TreeNode(1,
+    new TreeNode(2),
+    null
+);
+
+output += "<b>Input:</b> root = [1,2]<br>";
+output += "<b>Output:</b> " + diameterOfBinaryTree(root2) + "<br><br>";
+
+// Example 3
+let root3 = new TreeNode(1);
+
+output += "<b>Input:</b> root = [1]<br>";
+output += "<b>Output:</b> " + diameterOfBinaryTree(root3) + "<br><br>";
+
+// Example 4
+let root4 = new TreeNode(1,
     null,
     new TreeNode(2,
         null,
-        new TreeNode(0,
-            new TreeNode(3),
-            null
+        new TreeNode(3,
+            null,
+            new TreeNode(4)
         )
     )
 );
 
-output += "<b>Input:</b> root = [1,null,2,null,0,3]<br>";
-output += "<b>Output:</b> " + maxAncestorDiff(root2) + "<br><br>";
+output += "<b>Input:</b> root = [1,null,2,null,3,null,4]<br>";
+output += "<b>Output:</b> " + diameterOfBinaryTree(root4) + "<br><br>";
 
-// Example 3
-let root3 = new TreeNode(5,
-    new TreeNode(1),
+// Example 5
+let root5 = new TreeNode(1,
+    new TreeNode(2,
+        new TreeNode(3,
+            new TreeNode(5),
+            null
+        ),
+        new TreeNode(4,
+            null,
+            new TreeNode(6)
+        )
+    ),
     null
 );
 
-output += "<b>Input:</b> root = [5,1]<br>";
-output += "<b>Output:</b> " + maxAncestorDiff(root3) + "<br><br>";
-
-// Example 4
-let root4 = new TreeNode(5,
-    new TreeNode(5),
-    new TreeNode(5)
-);
-
-output += "<b>Input:</b> root = [5,5,5]<br>";
-output += "<b>Output:</b> " + maxAncestorDiff(root4) + "<br><br>";
-
-// Example 5
-let root5 = new TreeNode(5,
-    new TreeNode(1),
-    new TreeNode(10)
-);
-
-output += "<b>Input:</b> root = [5,1,10]<br>";
-output += "<b>Output:</b> " + maxAncestorDiff(root5) + "<br>";
+output += "<b>Input:</b> root = [1,2,null,3,4,5,null,null,6]<br>";
+output += "<b>Output:</b> " + diameterOfBinaryTree(root5) + "<br>";
 
 document.getElementById("output").innerHTML = output;
