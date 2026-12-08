@@ -1,6 +1,6 @@
 
 (document.getElementById("title") as HTMLElement).innerHTML =
-    "111. Minimum Depth of Binary Tree";
+    "199. Binary Tree Right Side View";
 
 class TreeNode {
     val: number;
@@ -18,79 +18,89 @@ class TreeNode {
     }
 }
 
-function minDepth(root: TreeNode | null): number {
+function rightSideView(root: TreeNode | null): number[] {
+    let ans: number[] = [];
+
     if (root === null) {
-        return 0;
+        return ans;
     }
 
-    if (root.left === null) {
-        return minDepth(root.right) + 1;
+    let queue: TreeNode[] = [root];
+
+    while (queue.length > 0) {
+        let nextQueue: TreeNode[] = [];
+        let prev: number = 0;
+
+        for (let node of queue) {
+            prev = node.val;
+
+            if (node.left !== null) {
+                nextQueue.push(node.left);
+            }
+
+            if (node.right !== null) {
+                nextQueue.push(node.right);
+            }
+        }
+
+        ans.push(prev);
+        queue = nextQueue;
     }
 
-    if (root.right === null) {
-        return minDepth(root.left) + 1;
-    }
-
-    let left: number = minDepth(root.left);
-    let right: number = minDepth(root.right);
-
-    return Math.min(left, right) + 1;
+    return ans;
 }
 
 let output: string = "";
 
 // Example 1
-let root1: TreeNode = new TreeNode(3,
-    new TreeNode(9),
-    new TreeNode(20,
-        new TreeNode(15),
-        new TreeNode(7)
-    )
-);
-
-output += "<b>Input:</b> root = [3,9,20,null,null,15,7]<br>";
-output += "<b>Output:</b> " + minDepth(root1) + "<br><br>";
-
-// Example 2
-let root2: TreeNode = new TreeNode(2,
-    null,
+let root1: TreeNode = new TreeNode(1,
+    new TreeNode(2,
+        null,
+        new TreeNode(5)
+    ),
     new TreeNode(3,
         null,
-        new TreeNode(4,
-            null,
-            new TreeNode(5,
-                null,
-                new TreeNode(6)
-            )
-        )
+        new TreeNode(4)
     )
 );
 
-output += "<b>Input:</b> root = [2,null,3,null,4,null,5,null,6]<br>";
-output += "<b>Output:</b> " + minDepth(root2) + "<br><br>";
+output += "<b>Input:</b> root = [1,2,3,null,5,null,4]<br>";
+output += "<b>Output:</b> " + JSON.stringify(rightSideView(root1)) + "<br><br>";
 
-// Example 3
-let root3: TreeNode | null = null;
-
-output += "<b>Input:</b> root = []<br>";
-output += "<b>Output:</b> " + minDepth(root3) + "<br><br>";
-
-// Example 4
-let root4: TreeNode = new TreeNode(1);
-
-output += "<b>Input:</b> root = [1]<br>";
-output += "<b>Output:</b> " + minDepth(root4) + "<br><br>";
-
-// Example 5
-let root5: TreeNode = new TreeNode(1,
+// Example 2
+let root2: TreeNode = new TreeNode(1,
     new TreeNode(2,
-        new TreeNode(3),
+        new TreeNode(4,
+            new TreeNode(5),
+            null
+        ),
         null
     ),
-    null
+    new TreeNode(3)
 );
 
-output += "<b>Input:</b> root = [1,2,null,3]<br>";
-output += "<b>Output:</b> " + minDepth(root5) + "<br>";
+output += "<b>Input:</b> root = [1,2,3,4,null,null,null,5]<br>";
+output += "<b>Output:</b> " + JSON.stringify(rightSideView(root2)) + "<br><br>";
+
+// Example 3
+let root3: TreeNode = new TreeNode(1,
+    null,
+    new TreeNode(3)
+);
+
+output += "<b>Input:</b> root = [1,null,3]<br>";
+output += "<b>Output:</b> " + JSON.stringify(rightSideView(root3)) + "<br><br>";
+
+// Example 4
+let root4: TreeNode | null = null;
+
+output += "<b>Input:</b> root = []<br>";
+output += "<b>Output:</b> " + JSON.stringify(rightSideView(root4)) + "<br><br>";
+
+// Example 5
+let root5: TreeNode = new TreeNode(1);
+
+output += "<b>Input:</b> root = [1]<br>";
+output += "<b>Output:</b> " + JSON.stringify(rightSideView(root5)) + "<br>";
 
 (document.getElementById("output") as HTMLElement).innerHTML = output;
