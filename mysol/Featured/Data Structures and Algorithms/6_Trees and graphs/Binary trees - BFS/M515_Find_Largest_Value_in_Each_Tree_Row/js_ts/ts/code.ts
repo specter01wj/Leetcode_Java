@@ -1,6 +1,6 @@
 
 (document.getElementById("title") as HTMLElement).innerHTML =
-    "199. Binary Tree Right Side View";
+    "515. Find Largest Value in Each Tree Row";
 
 class TreeNode {
     val: number;
@@ -18,7 +18,7 @@ class TreeNode {
     }
 }
 
-function rightSideView(root: TreeNode | null): number[] {
+function largestValues(root: TreeNode | null): number[] {
     let ans: number[] = [];
 
     if (root === null) {
@@ -29,10 +29,10 @@ function rightSideView(root: TreeNode | null): number[] {
 
     while (queue.length > 0) {
         let nextQueue: TreeNode[] = [];
-        let prev: number = 0;
+        let currMax: number = -Infinity;
 
         for (let node of queue) {
-            prev = node.val;
+            currMax = Math.max(currMax, node.val);
 
             if (node.left !== null) {
                 nextQueue.push(node.left);
@@ -43,7 +43,7 @@ function rightSideView(root: TreeNode | null): number[] {
             }
         }
 
-        ans.push(prev);
+        ans.push(currMax);
         queue = nextQueue;
     }
 
@@ -54,53 +54,53 @@ let output: string = "";
 
 // Example 1
 let root1: TreeNode = new TreeNode(1,
+    new TreeNode(3,
+        new TreeNode(5),
+        new TreeNode(3)
+    ),
     new TreeNode(2,
         null,
-        new TreeNode(5)
-    ),
-    new TreeNode(3,
-        null,
-        new TreeNode(4)
+        new TreeNode(9)
     )
 );
 
-output += "<b>Input:</b> root = [1,2,3,null,5,null,4]<br>";
-output += "<b>Output:</b> " + JSON.stringify(rightSideView(root1)) + "<br><br>";
+output += "<b>Input:</b> root = [1,3,2,5,3,null,9]<br>";
+output += "<b>Output:</b> " + JSON.stringify(largestValues(root1)) + "<br><br>";
 
 // Example 2
 let root2: TreeNode = new TreeNode(1,
-    new TreeNode(2,
-        new TreeNode(4,
-            new TreeNode(5),
-            null
-        ),
-        null
-    ),
+    new TreeNode(2),
     new TreeNode(3)
 );
 
-output += "<b>Input:</b> root = [1,2,3,4,null,null,null,5]<br>";
-output += "<b>Output:</b> " + JSON.stringify(rightSideView(root2)) + "<br><br>";
+output += "<b>Input:</b> root = [1,2,3]<br>";
+output += "<b>Output:</b> " + JSON.stringify(largestValues(root2)) + "<br><br>";
 
 // Example 3
-let root3: TreeNode = new TreeNode(1,
-    null,
-    new TreeNode(3)
-);
-
-output += "<b>Input:</b> root = [1,null,3]<br>";
-output += "<b>Output:</b> " + JSON.stringify(rightSideView(root3)) + "<br><br>";
-
-// Example 4
-let root4: TreeNode | null = null;
+let root3: TreeNode | null = null;
 
 output += "<b>Input:</b> root = []<br>";
-output += "<b>Output:</b> " + JSON.stringify(rightSideView(root4)) + "<br><br>";
+output += "<b>Output:</b> " + JSON.stringify(largestValues(root3)) + "<br><br>";
 
-// Example 5
-let root5: TreeNode = new TreeNode(1);
+// Example 4
+let root4: TreeNode = new TreeNode(1);
 
 output += "<b>Input:</b> root = [1]<br>";
-output += "<b>Output:</b> " + JSON.stringify(rightSideView(root5)) + "<br>";
+output += "<b>Output:</b> " + JSON.stringify(largestValues(root4)) + "<br><br>";
+
+// Example 5
+let root5: TreeNode = new TreeNode(-1,
+    new TreeNode(-2,
+        new TreeNode(-4),
+        new TreeNode(-5)
+    ),
+    new TreeNode(-3,
+        null,
+        new TreeNode(-6)
+    )
+);
+
+output += "<b>Input:</b> root = [-1,-2,-3,-4,-5,null,-6]<br>";
+output += "<b>Output:</b> " + JSON.stringify(largestValues(root5)) + "<br>";
 
 (document.getElementById("output") as HTMLElement).innerHTML = output;
