@@ -736,7 +736,7 @@ Cspiration Category:
 |337|House Robber III|Medium|postorder + preorder|Java/Javascript||
 |BFS||||||
 |107|Binary Tree Level Order Traversal II|Easy||Java/Javascript|Done/|
-|103|Binary Tree Zigzag Level Order Traversal|Medium||Java/Javascript||
+|103|Binary Tree Zigzag Level Order Traversal|Medium||Java/Javascript/Typescript|Done/Done/Done|
 |199|Binary Tree Right Side View|Medium|BFS + preorder|Java/Javascript/Typescript|Done/Done/Done|
 |BST||||||
 |98|Validate Binary Search Tree|Medium||Java/Javascript||
