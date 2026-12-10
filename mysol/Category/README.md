@@ -757,6 +757,7 @@ Cspiration Category:
 |543|Diameter of Binary Tree|Easy||Java/Javascript/Typescript|Done/Done/Done|
 |700|Search in a Binary Search Tree|Easy||Java/Javascript/Typescript|Done/Done/Done|
 |1026|Maximum Difference Between Node and Ancestor|Medium||Java/Javascript/Typescript|Done/Done/Done|
+|1302|Deepest Leaves Sum|Medium||Java/Javascript/Typescript|Done/Done/Done|
 |2236|Root Equals Sum of Children|Easy||Java/Javascript/Typescript|Done/Done/Done|
 
 

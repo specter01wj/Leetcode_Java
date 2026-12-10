@@ -677,6 +677,7 @@ By Jin Wang
 |1208|**Get Equal Substrings Within Budget**|Medium|Java/Javascript/Typescript|Done/Done/Done|
 |1248|**Count Number of Nice Subarrays**|Medium|Java/Javascript/Typescript|Done/Done/Done|
 |1268|**Search Suggestions System**|Medium|Java/Javascript/Typescript|Done/Done/Done|
+|1302|**Deepest Leaves Sum**|Medium|Java/Javascript/Typescript|Done/Done/Done|
 |1318|**Minimum Flips to Make a OR b Equal to c**|Medium|Java/Javascript/Typescript|Done/Done/Done|
 |1372|**Longest ZigZag Path in a Binary Tree**|Medium|Java/Javascript/Typescript|Done/Done/Done|
 |1438|**Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit**|Medium|Java/Javascript/Typescript|Done/Done/Done|
