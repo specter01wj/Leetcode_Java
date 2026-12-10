@@ -206,6 +206,8 @@ By Jin Wang
 |1026|**Maximum Difference Between Node and Ancestor**|🟡 Medium|Java/Javascript/Typescript|✔/✔/✔|
 |543|**Diameter of Binary Tree**|🟢 Easy|Java/Javascript/Typescript|✔/✔/✔|
 |Binary trees - BFS|||||
+|1302|**Deepest Leaves Sum**|🟡 Medium|Java/Javascript/Typescript|✔/✔/✔|
+|103|**Binary Tree Zigzag Level Order Traversal**|🟡 Medium|Java/Javascript/Typescript|✔/✔/✔|
 
 ---
 
