@@ -1,93 +1,58 @@
-
-document.getElementById("title").innerHTML =
-    "543. Diameter of Binary Tree";
-
-function TreeNode(val = 0, left = null, right = null) {
-    this.val = val;
-    this.left = left;
-    this.right = right;
+function TreeNode(val, left, right) {
+    this.val = (val === undefined ? 0 : val);
+    this.left = (left === undefined ? null : left);
+    this.right = (right === undefined ? null : right);
 }
 
-var diameterOfBinaryTree = function(root) {
-    let diameter = 0;
-
-    function dfs(node) {
-        if (node === null) {
-            return 0;
-        }
-
-        let left = dfs(node.left);
-        let right = dfs(node.right);
-
-        diameter = Math.max(diameter, left + right);
-
-        return Math.max(left, right) + 1;
+var rangeSumBST = function(root, low, high) {
+    if (root === null) {
+        return 0;
     }
 
-    dfs(root);
-    return diameter;
+    let sum = 0;
+
+    if (low <= root.val && root.val <= high) {
+        sum += root.val;
+    }
+
+    if (low < root.val) {
+        sum += rangeSumBST(root.left, low, high);
+    }
+
+    if (root.val < high) {
+        sum += rangeSumBST(root.right, low, high);
+    }
+
+    return sum;
 };
+
+document.getElementById("title").innerHTML = "938. Range Sum of BST";
 
 let output = "";
 
 // Example 1
-let root1 = new TreeNode(1,
-    new TreeNode(2,
-        new TreeNode(4),
-        new TreeNode(5)
-    ),
-    new TreeNode(3)
-);
+let root1 = new TreeNode(10);
+root1.left = new TreeNode(5);
+root1.right = new TreeNode(15);
+root1.left.left = new TreeNode(3);
+root1.left.right = new TreeNode(7);
+root1.right.right = new TreeNode(18);
 
-output += "<b>Input:</b> root = [1,2,3,4,5]<br>";
-output += "<b>Output:</b> " + diameterOfBinaryTree(root1) + "<br><br>";
+output += "<b>Input:</b> root = [10,5,15,3,7,null,18], low = 7, high = 15<br>";
+output += "<b>Output:</b> " + rangeSumBST(root1, 7, 15) + "<br><br>";
 
 // Example 2
-let root2 = new TreeNode(1,
-    new TreeNode(2),
-    null
-);
+let root2 = new TreeNode(10);
+root2.left = new TreeNode(5);
+root2.right = new TreeNode(15);
+root2.left.left = new TreeNode(3);
+root2.left.right = new TreeNode(7);
+root2.right.left = new TreeNode(13);
+root2.right.right = new TreeNode(18);
+root2.left.left.left = new TreeNode(1);
+root2.left.right.left = new TreeNode(6);
 
-output += "<b>Input:</b> root = [1,2]<br>";
-output += "<b>Output:</b> " + diameterOfBinaryTree(root2) + "<br><br>";
-
-// Example 3
-let root3 = new TreeNode(1);
-
-output += "<b>Input:</b> root = [1]<br>";
-output += "<b>Output:</b> " + diameterOfBinaryTree(root3) + "<br><br>";
-
-// Example 4
-let root4 = new TreeNode(1,
-    null,
-    new TreeNode(2,
-        null,
-        new TreeNode(3,
-            null,
-            new TreeNode(4)
-        )
-    )
-);
-
-output += "<b>Input:</b> root = [1,null,2,null,3,null,4]<br>";
-output += "<b>Output:</b> " + diameterOfBinaryTree(root4) + "<br><br>";
-
-// Example 5
-let root5 = new TreeNode(1,
-    new TreeNode(2,
-        new TreeNode(3,
-            new TreeNode(5),
-            null
-        ),
-        new TreeNode(4,
-            null,
-            new TreeNode(6)
-        )
-    ),
-    null
-);
-
-output += "<b>Input:</b> root = [1,2,null,3,4,5,null,null,6]<br>";
-output += "<b>Output:</b> " + diameterOfBinaryTree(root5) + "<br>";
+output += "<b>Input:</b> root = [10,5,15,3,7,13,18,1,null,6], low = 6, high = 10<br>";
+output += "<b>Output:</b> " + rangeSumBST(root2, 6, 10) + "<br><br>";
 
 document.getElementById("output").innerHTML = output;
