@@ -213,6 +213,7 @@ By Jin Wang
 |929|**Unique Email Addresses**|Easy|Java/Javascript|Done/Done|
 |933|**Number of Recent Calls**|Easy|Java/Javascript/Typescript|Done/Done/Done|
 |937|**Reorder Data in Log Files**|Easy|Java/Javascript|Done/Done|
+|938|**Range Sum of BST**|Easy|Java/Javascript/Typescript|Done/Done/Done|
 |941|**Valid Mountain Array**|Easy|Java/Javascript/Typescript|Done/Done/Done|
 |942|**DI String Match**|Easy|Java/Javascript|Done/Done|
 |944|**Delete Columns to Make Sorted**|Easy|Java/Javascript|Done/Done|
