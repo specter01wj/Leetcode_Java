@@ -754,6 +754,7 @@ Cspiration Category:
 |Missing||||||
 |450|Delete Node in a BST|Medium||Java/Javascript/Typescript|Done/Done/Done|
 |515|Find Largest Value in Each Tree Row|Medium||Java/Javascript/Typescript|Done/Done/Done|
+|530|Minimum Absolute Difference in BST|Easy||Java/Javascript/Typescript|Done/Done/Done|
 |543|Diameter of Binary Tree|Easy||Java/Javascript/Typescript|Done/Done/Done|
 |700|Search in a Binary Search Tree|Easy||Java/Javascript/Typescript|Done/Done/Done|
 |938|Range Sum of BST|Easy||Java/Javascript/Typescript|Done/Done/Done|

@@ -142,6 +142,7 @@ By Jin Wang
 |509|**Fibonacci Number**|Easy|Java/Javascript|Done/Done|
 |520|**Detect Capital**|Easy|Java/Javascript|Done/Done|
 |521|**Longest Uncommon Subsequence I**|Easy|Java/Javascript|Done/Done|
+|530|**Minimum Absolute Difference in BST**|Easy|Java/Javascript/Typescript|Done/Done/Done|
 |541|**Reverse String II**|Easy|Java/Javascript|Done/Done|
 |543|**Diameter of Binary Tree**|Easy|Java/Javascript/Typescript|Done/Done/Done|
 |551|**Student Attendance Record I**|Easy|Java/Javascript|Done/Done|
