@@ -94,7 +94,7 @@ By Jin Wang
 |263|**Ugly Number**|Easy|Java/Javascript|Done/Done|
 |266|**Palindrome Permutation**|Easy|Java/Javascript||
 |268|**Missing Number**|Easy|Java/Javascript/Typescript|Done/Done/Done|
-|270|**Closest Binary Search Tree Value**|Easy|Java/Javascript||
+|270|**Closest Binary Search Tree Value**|Easy|Java/Javascript/Typescript|Done/Done/Done|
 |276|**Paint Fence**|Easy|Java/Javascript||
 |278|**First Bad Version**|Easy|Java/Javascript|Done/Done|
 |283|**Move Zeroes**|Easy|Java/Javascript/Typescript|Done/Done/Done|

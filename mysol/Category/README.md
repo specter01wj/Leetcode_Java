@@ -748,7 +748,7 @@ Cspiration Category:
 |230|Kth Smallest Element in a BST|Medium||Java/Javascript||
 |297|Serialize and Deserialize Binary Tree|Hard||Java/Javascript||
 |285|Inorder Successor in BST|Medium||Java/Javascript||
-|270|Closest Binary Search Tree Value|Easy||Java/Javascript||
+|270|Closest Binary Search Tree Value|Easy||Java/Javascript/Typescript|Done/Done/Done|
 |272|Closest Binary Search Tree Value II|Hard||Java/Javascript||
 |99|Recover Binary Search Tree|Hard||Java/Javascript||
 |Missing||||||
