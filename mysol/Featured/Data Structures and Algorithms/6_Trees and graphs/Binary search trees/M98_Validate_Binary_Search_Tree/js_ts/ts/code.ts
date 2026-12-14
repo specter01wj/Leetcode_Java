@@ -10,51 +10,45 @@ class TreeNode {
     }
 }
 
-function getMinimumDifference(root: TreeNode | null): number {
-    let values: number[] = [];
-    inorderDfs(root, values);
-
-    let minDiff = Infinity;
-
-    for (let i = 1; i < values.length; i++) {
-        minDiff = Math.min(minDiff, values[i] - values[i - 1]);
-    }
-
-    return minDiff;
+function isValidBST(root: TreeNode | null): boolean {
+    return dfs(root, -Infinity, Infinity);
 };
 
-function inorderDfs(node: TreeNode | null, values: number[]): void {
+function dfs(node: TreeNode | null, small: number, large: number): boolean {
     if (node === null) {
-        return;
+        return true;
     }
 
-    inorderDfs(node.left, values);
-    values.push(node.val);
-    inorderDfs(node.right, values);
+    if (small >= node.val || node.val >= large) {
+        return false;
+    }
+
+    let left = dfs(node.left, small, node.val);
+    let right = dfs(node.right, node.val, large);
+
+    return left && right;
 }
 
-(document.getElementById("title") as HTMLElement).innerHTML = "530. Minimum Absolute Difference in BST";
+(document.getElementById("title") as HTMLElement).innerHTML = "98. Validate Binary Search Tree";
 
 let output = "";
 
 // Example 1
-let root1 = new TreeNode(4);
-root1.left = new TreeNode(2);
-root1.right = new TreeNode(6);
-root1.left.left = new TreeNode(1);
-root1.left.right = new TreeNode(3);
+let root1 = new TreeNode(2);
+root1.left = new TreeNode(1);
+root1.right = new TreeNode(3);
 
-output += "<b>Input:</b> root = [4,2,6,1,3]<br>";
-output += "<b>Output:</b> " + getMinimumDifference(root1) + "<br><br>";
+output += "<b>Input:</b> root = [2,1,3]<br>";
+output += "<b>Output:</b> " + isValidBST(root1) + "<br><br>";
 
 // Example 2
-let root2 = new TreeNode(1);
-root2.left = new TreeNode(0);
-root2.right = new TreeNode(48);
-root2.right.left = new TreeNode(12);
-root2.right.right = new TreeNode(49);
+let root2 = new TreeNode(5);
+root2.left = new TreeNode(1);
+root2.right = new TreeNode(4);
+root2.right.left = new TreeNode(3);
+root2.right.right = new TreeNode(6);
 
-output += "<b>Input:</b> root = [1,0,48,null,null,12,49]<br>";
-output += "<b>Output:</b> " + getMinimumDifference(root2) + "<br><br>";
+output += "<b>Input:</b> root = [5,1,4,null,null,3,6]<br>";
+output += "<b>Output:</b> " + isValidBST(root2) + "<br><br>";
 
 (document.getElementById("output") as HTMLElement).innerHTML = output;
