@@ -208,6 +208,9 @@ By Jin Wang
 |Binary trees - BFS|||||
 |1302|**Deepest Leaves Sum**|🟡 Medium|Java/Javascript/Typescript|✔/✔/✔|
 |103|**Binary Tree Zigzag Level Order Traversal**|🟡 Medium|Java/Javascript/Typescript|✔/✔/✔|
+|Binary search trees|||||
+|701|**Insert into a Binary Search Tree**|🟡 Medium|Java/Javascript/Typescript||
+|270|**Closest Binary Search Tree Value**|🟢 Easy|Java/Javascript/Typescript||
 
 ---
 
