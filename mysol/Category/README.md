@@ -739,7 +739,7 @@ Cspiration Category:
 |103|Binary Tree Zigzag Level Order Traversal|Medium||Java/Javascript/Typescript|Done/Done/Done|
 |199|Binary Tree Right Side View|Medium|BFS + preorder|Java/Javascript/Typescript|Done/Done/Done|
 |BST||||||
-|98|Validate Binary Search Tree|Medium||Java/Javascript||
+|98|Validate Binary Search Tree|Medium||Java/Javascript/Typescript|Done/Done/Done|
 |235|Lowest Common Ancestor of a Binary Search Tree|Easy||Java/Javascript||
 |236|Lowest Common Ancestor of a Binary Tree|Medium||Java/Javascript/Typescript|Done/Done/Done|
 |108|Convert Sorted Array to Binary Search Tree|Easy||Java/Javascript|Done/|

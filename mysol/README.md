@@ -631,6 +631,7 @@ By Jin Wang
 |80|**Remove Duplicates from Sorted Array II**|Medium|Java/Javascript|Done/Done|
 |82|**Remove Duplicates from Sorted List II**|Medium|Java/Javascript/Typescript|Done/Done/Done|
 |92|**Reverse Linked List II**|Medium|Java/Javascript/Typescript|Done/Done/Done|
+|98|**Validate Binary Search Tree**|Medium|Java/Javascript/Typescript|Done/Done/Done|
 |103|**Binary Tree Zigzag Level Order Traversal**|Medium|Java/Javascript/Typescript|Done/Done/Done|
 |151|**Reverse Words in a String**|Medium|Java/Javascript/Typescript|Done/Done/Done|
 |162|**Find Peak Element**|Medium|Java/Javascript/Typescript|Done/Done/Done|
