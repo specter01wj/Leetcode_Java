@@ -1,58 +1,97 @@
+document.getElementById("title").innerHTML =
+    "701. Insert into a Binary Search Tree";
+
 function TreeNode(val, left, right) {
-    this.val = (val === undefined ? 0 : val);
-    this.left = (left === undefined ? null : left);
-    this.right = (right === undefined ? null : right);
+    this.val = val === undefined ? 0 : val;
+    this.left = left === undefined ? null : left;
+    this.right = right === undefined ? null : right;
 }
 
-var rangeSumBST = function(root, low, high) {
+var insertIntoBST = function(root, val) {
     if (root === null) {
-        return 0;
+        return new TreeNode(val);
     }
 
-    let sum = 0;
-
-    if (low <= root.val && root.val <= high) {
-        sum += root.val;
+    if (val < root.val) {
+        root.left = insertIntoBST(root.left, val);
+    } else {
+        root.right = insertIntoBST(root.right, val);
     }
 
-    if (low < root.val) {
-        sum += rangeSumBST(root.left, low, high);
-    }
-
-    if (root.val < high) {
-        sum += rangeSumBST(root.right, low, high);
-    }
-
-    return sum;
+    return root;
 };
 
-document.getElementById("title").innerHTML = "938. Range Sum of BST";
+function treeToList(root) {
+    const result = [];
+
+    if (root === null) {
+        return result;
+    }
+
+    const queue = [root];
+    let index = 0;
+
+    while (index < queue.length) {
+        const node = queue[index++];
+
+        if (node === null) {
+            result.push(null);
+        } else {
+            result.push(node.val);
+            queue.push(node.left);
+            queue.push(node.right);
+        }
+    }
+
+    while (result.length > 0 && result[result.length - 1] === null) {
+        result.pop();
+    }
+
+    return result;
+}
 
 let output = "";
 
 // Example 1
-let root1 = new TreeNode(10);
-root1.left = new TreeNode(5);
-root1.right = new TreeNode(15);
-root1.left.left = new TreeNode(3);
-root1.left.right = new TreeNode(7);
-root1.right.right = new TreeNode(18);
+const root1 = new TreeNode(4);
+root1.left = new TreeNode(2);
+root1.right = new TreeNode(7);
+root1.left.left = new TreeNode(1);
+root1.left.right = new TreeNode(3);
 
-output += "<b>Input:</b> root = [10,5,15,3,7,null,18], low = 7, high = 15<br>";
-output += "<b>Output:</b> " + rangeSumBST(root1, 7, 15) + "<br><br>";
+output += "<b>Input:</b> root = [4,2,7,1,3], val = 5<br>";
+output += "<b>Output:</b> " +
+    JSON.stringify(treeToList(insertIntoBST(root1, 5))) + "<br><br>";
 
 // Example 2
-let root2 = new TreeNode(10);
-root2.left = new TreeNode(5);
-root2.right = new TreeNode(15);
-root2.left.left = new TreeNode(3);
-root2.left.right = new TreeNode(7);
-root2.right.left = new TreeNode(13);
-root2.right.right = new TreeNode(18);
-root2.left.left.left = new TreeNode(1);
-root2.left.right.left = new TreeNode(6);
+const root2 = new TreeNode(40);
+root2.left = new TreeNode(20);
+root2.right = new TreeNode(60);
+root2.left.left = new TreeNode(10);
+root2.left.right = new TreeNode(30);
+root2.right.left = new TreeNode(50);
+root2.right.right = new TreeNode(70);
 
-output += "<b>Input:</b> root = [10,5,15,3,7,13,18,1,null,6], low = 6, high = 10<br>";
-output += "<b>Output:</b> " + rangeSumBST(root2, 6, 10) + "<br><br>";
+output += "<b>Input:</b> root = [40,20,60,10,30,50,70], val = 25<br>";
+output += "<b>Output:</b> " +
+    JSON.stringify(treeToList(insertIntoBST(root2, 25))) + "<br><br>";
+
+// Example 3
+const root3 = new TreeNode(4);
+root3.left = new TreeNode(2);
+root3.right = new TreeNode(7);
+root3.left.left = new TreeNode(1);
+root3.left.right = new TreeNode(3);
+
+output += "<b>Input:</b> root = [4,2,7,1,3,null,null,null,null,null,null], val = 5<br>";
+output += "<b>Output:</b> " +
+    JSON.stringify(treeToList(insertIntoBST(root3, 5))) + "<br><br>";
+
+// Example 4
+const root4 = null;
+
+output += "<b>Input:</b> root = [], val = 5<br>";
+output += "<b>Output:</b> " +
+    JSON.stringify(treeToList(insertIntoBST(root4, 5))) + "<br><br>";
 
 document.getElementById("output").innerHTML = output;
