@@ -757,6 +757,7 @@ Cspiration Category:
 |530|Minimum Absolute Difference in BST|Easy||Java/Javascript/Typescript|Done/Done/Done|
 |543|Diameter of Binary Tree|Easy||Java/Javascript/Typescript|Done/Done/Done|
 |700|Search in a Binary Search Tree|Easy||Java/Javascript/Typescript|Done/Done/Done|
+|701|Insert into a Binary Search Tree|Medium||Java/Javascript/Typescript|Done/Done/Done|
 |938|Range Sum of BST|Easy||Java/Javascript/Typescript|Done/Done/Done|
 |1026|Maximum Difference Between Node and Ancestor|Medium||Java/Javascript/Typescript|Done/Done/Done|
 |1302|Deepest Leaves Sum|Medium||Java/Javascript/Typescript|Done/Done/Done|

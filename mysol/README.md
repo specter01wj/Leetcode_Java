@@ -661,6 +661,7 @@ By Jin Wang
 |560|**Subarray Sum Equals K**|Medium|Java/Javascript/Typescript|Done/Done/Done|
 |567|**Permutation in String**|Medium|Java/Javascript/Typescript|Done/Done/Done|
 |649|**Dota2 Senate**|Medium|Java/Javascript/Typescript|Done/Done/Done|
+|701|**Insert into a Binary Search Tree**|Medium|Java/Javascript/Typescript|Done/Done/Done|
 |707|**Design Linked List**|Medium|Java/Javascript/Typescript|Done/Done/Done|
 |714|**Best Time to Buy and Sell Stock with Transaction Fee**|Medium|Java/Javascript/Typescript|Done/Done/Done|
 |735|**Asteroid Collision**|Medium|Java/Javascript/Typescript|Done/Done/Done|
