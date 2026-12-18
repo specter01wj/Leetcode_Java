@@ -1,22 +1,30 @@
-var findCircleNum = function(isConnected) {
-    const n = isConnected.length;
-    const seen = new Array(n).fill(false);
+var numIslands = function(grid) {
+    const m = grid.length;
+    const n = grid[0].length;
+    const seen = Array.from({ length: m }, () => new Array(n).fill(false));
     let ans = 0;
 
-    const dfs = (node) => {
-        seen[node] = true;
-
-        for (let neighbor = 0; neighbor < n; neighbor++) {
-            if (isConnected[node][neighbor] === 1 && !seen[neighbor]) {
-                dfs(neighbor);
-            }
+    const dfs = (row, col) => {
+        if (row < 0 || row >= m ||
+            col < 0 || col >= n ||
+            grid[row][col] === '0' || seen[row][col]) {
+            return;
         }
+
+        seen[row][col] = true;
+
+        dfs(row - 1, col);
+        dfs(row + 1, col);
+        dfs(row, col - 1);
+        dfs(row, col + 1);
     };
 
-    for (let i = 0; i < n; i++) {
-        if (!seen[i]) {
-            ans++;
-            dfs(i);
+    for (let row = 0; row < m; row++) {
+        for (let col = 0; col < n; col++) {
+            if (grid[row][col] === '1' && !seen[row][col]) {
+                ans++;
+                dfs(row, col);
+            }
         }
     }
 
@@ -24,20 +32,30 @@ var findCircleNum = function(isConnected) {
 };
 
 // Test
-document.getElementById("title").innerHTML = "547. Number of Provinces";
+document.getElementById("title").innerHTML = "200. Number of Islands";
 
 let output = "";
 
 // Example 1
-const isConnected1 = [[1, 1, 0], [1, 1, 0], [0, 0, 1]];
+const grid1 = [
+    ["1", "1", "1", "1", "0"],
+    ["1", "1", "0", "1", "0"],
+    ["1", "1", "0", "0", "0"],
+    ["0", "0", "0", "0", "0"]
+];
 
-output += `<b>Input:</b> ${JSON.stringify(isConnected1)}<br>`;
-output += `<b>Output:</b> ${findCircleNum(isConnected1)}<br><br>`;
+output += `<b>Input:</b> ${JSON.stringify(grid1)}<br>`;
+output += `<b>Output:</b> ${numIslands(grid1)}<br><br>`;
 
 // Example 2
-const isConnected2 = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
+const grid2 = [
+    ["1", "1", "0", "0", "0"],
+    ["1", "1", "0", "0", "0"],
+    ["0", "0", "1", "0", "0"],
+    ["0", "0", "0", "1", "1"]
+];
 
-output += `<b>Input:</b> ${JSON.stringify(isConnected2)}<br>`;
-output += `<b>Output:</b> ${findCircleNum(isConnected2)}<br><br>`;
+output += `<b>Input:</b> ${JSON.stringify(grid2)}<br>`;
+output += `<b>Output:</b> ${numIslands(grid2)}<br><br>`;
 
 document.getElementById("output").innerHTML = output;
