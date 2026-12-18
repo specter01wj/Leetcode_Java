@@ -636,6 +636,7 @@ By Jin Wang
 |151|**Reverse Words in a String**|Medium|Java/Javascript/Typescript|Done/Done/Done|
 |162|**Find Peak Element**|Medium|Java/Javascript/Typescript|Done/Done/Done|
 |199|**Binary Tree Right Side View**|Medium|Java/Javascript/Typescript|Done/Done/Done|
+|200|**Number of Islands**|Medium|Java/Javascript/Typescript|Done/Done/Done|
 |208|**Implement Trie (Prefix Tree)**|Medium|Java/Javascript/Typescript|Done/Done/Done|
 |209|**Minimum Size Subarray Sum**|Medium|Java/Javascript/Typescript|Done/Done/Done|
 |215|**Kth Largest Element in an Array**|Medium|Java/Javascript/Typescript|Done/Done/Done|

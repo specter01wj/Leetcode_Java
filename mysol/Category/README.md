@@ -890,7 +890,7 @@ Cspiration Category:
 | No. | Problem       | Level  | Type | Language  | Completed|
 |:-------:|:--------------|:------:|:---:|:---------:|:-------------:|
 |基础||||||
-|200|Number of Islands|Medium||Java/Javascript||
+|200|Number of Islands|Medium||Java/Javascript/Typescript|Done/Done/Done|
 |286|Walls and Gates|Medium||Java/Javascript||
 |130|Surrounded Regions|Medium||Java/Javascript||
 |339|Nested List Weight Sum|Easy||Java/Javascript||
