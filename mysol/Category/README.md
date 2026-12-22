@@ -452,7 +452,7 @@ Cspiration Category:
 |3354|Make Array Elements Equal to Zero|Easy||Java/Javascript/Typescript|Done/Done/Done|
 |3364|Minimum Positive Sum Subarray|Easy||Java/Javascript/Typescript|Done/Done/Done|
 |3375|Minimum Operations to Make Array Values Equal to K|Easy||Java/Javascript/Typescript|Done/Done/Done|
-|3379|*Transformed Array|Easy||Java/Javascript/Typescript|Done/Done/Done|
+|3379|Transformed Array|Easy||Java/Javascript/Typescript|Done/Done/Done|
 |3386|Button with Longest Push Time|Easy||Java/Javascript/Typescript|Done/Done/Done|
 |3392|Count Subarrays of Length Three With a Condition|Easy||Java/Javascript/Typescript|Done/Done/Done|
 |3396|Minimum Number of Operations to Make Elements in Array Distinct|Easy||Java/Javascript/Typescript|Done/Done/Done|
@@ -761,6 +761,7 @@ Cspiration Category:
 |938|Range Sum of BST|Easy||Java/Javascript/Typescript|Done/Done/Done|
 |1026|Maximum Difference Between Node and Ancestor|Medium||Java/Javascript/Typescript|Done/Done/Done|
 |1302|Deepest Leaves Sum|Medium||Java/Javascript/Typescript|Done/Done/Done|
+|1557|Minimum Number of Vertices to Reach All Nodes|Medium||Java/Javascript/Typescript|Done/Done/Done|
 |2236|Root Equals Sum of Children|Easy||Java/Javascript/Typescript|Done/Done/Done|
 
 
@@ -905,12 +906,12 @@ Cspiration Category:
 |547|Number of Provinces|Medium||Java/Javascript/Typescript|Done/Done/Done|
 |841|Keys and Rooms|Medium||Java/Javascript/Typescript|Done/Done/Done|
 |872|Leaf-Similar Trees|Easy||Java/Javascript/Typescript|Done/Done/Done|
-|994|**Rotting Oranges**|Medium|Java/Javascript/Typescript|Done/Done/Done|
+|994|Rotting Oranges|Medium||Java/Javascript/Typescript|Done/Done/Done|
 |1161|Maximum Level Sum of a Binary Tree|Medium||Java/Javascript/Typescript|Done/Done/Done|
 |1372|Longest ZigZag Path in a Binary Tree|Medium||Java/Javascript/Typescript|Done/Done/Done|
 |1448|Count Good Nodes in Binary Tree|Medium||Java/Javascript/Typescript|Done/Done/Done|
 |1466|Reorder Routes to Make All Paths Lead to the City Zero|Medium||Java/Javascript/Typescript|Done/Done/Done|
-|1926|**Nearest Exit from Entrance in Maze**|Medium|Java/Javascript/Typescript|Done/Done/Done|
+|1926|Nearest Exit from Entrance in Maze|Medium||Java/Javascript/Typescript|Done/Done/Done|
 
 ### 11. Stack & PriorityQueue
 
