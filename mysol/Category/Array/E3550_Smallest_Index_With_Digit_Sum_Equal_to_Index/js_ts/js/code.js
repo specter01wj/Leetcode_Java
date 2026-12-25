@@ -1,36 +1,47 @@
-var canVisitAllRooms = function(rooms) {
-    const seen = new Set();
+/**
+ * @param {number[]} nums
+ * @return {number}
+ */
+var smallestIndex = function(nums) {
+    for (let i = 0; i < nums.length; i++) {
+        let num = nums[i];
+        let sum = 0;
 
-    const dfs = (node) => {
-        seen.add(node);
-
-        for (const neighbor of rooms[node]) {
-            if (!seen.has(neighbor)) {
-                dfs(neighbor);
-            }
+        while (num > 0) {
+            sum += num % 10;
+            num = Math.floor(num / 10);
         }
-    };
 
-    dfs(0);
+        if (sum === i) {
+            return i;
+        }
+    }
 
-    return seen.size === rooms.length;
+    return -1;
 };
 
 // Test
-document.getElementById("title").innerHTML = "841. Keys and Rooms";
+document.getElementById("title").innerHTML =
+    "3550. Smallest Index With Digit Sum Equal to Index";
 
 let output = "";
 
 // Example 1
-const rooms1 = [[1], [2], [3], []];
+const nums1 = [1, 3, 2];
 
-output += `<b>Input:</b> ${JSON.stringify(rooms1)}<br>`;
-output += `<b>Output:</b> ${canVisitAllRooms(rooms1)}<br><br>`;
+output += `<b>Input:</b> nums = ${JSON.stringify(nums1)}<br>`;
+output += `<b>Output:</b> ${smallestIndex(nums1)}<br><br>`;
 
 // Example 2
-const rooms2 = [[1, 3], [3, 0, 1], [2], [0]];
+const nums2 = [1, 10, 11];
 
-output += `<b>Input:</b> ${JSON.stringify(rooms2)}<br>`;
-output += `<b>Output:</b> ${canVisitAllRooms(rooms2)}<br><br>`;
+output += `<b>Input:</b> nums = ${JSON.stringify(nums2)}<br>`;
+output += `<b>Output:</b> ${smallestIndex(nums2)}<br><br>`;
+
+// Example 3
+const nums3 = [1, 2, 3];
+
+output += `<b>Input:</b> nums = ${JSON.stringify(nums3)}<br>`;
+output += `<b>Output:</b> ${smallestIndex(nums3)}<br><br>`;
 
 document.getElementById("output").innerHTML = output;
