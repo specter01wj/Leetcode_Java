@@ -608,6 +608,7 @@ By Jin Wang
 |3502|**Minimum Cost to Reach Every Position**|Easy|Java/Javascript/Typescript|Done/Done/Done|
 |3507|**Minimum Pair Removal to Sort Array I**|Easy|Java/Javascript/Typescript|Done/Done/Done|
 |3512|**Minimum Operations to Make Array Sum Divisible by K**|Easy|Java/Javascript/Typescript|Done/Done/Done|
+|3550|**Smallest Index With Digit Sum Equal to Index**|Easy|Java/Javascript/Typescript|Done/Done/Done|
 
 
 ### Medium Level
