@@ -214,6 +214,8 @@ By Jin Wang
 |Trees quiz|||||
 |Graphs|||||
 |Graphs - DFS|||||
+|1971|**Find if Path Exists in Graph**|🟢 Easy|Java/Javascript/Typescript|✔/✔/✔|
+|323|**Number of Connected Components in an Undirected Graph**|🟡 Medium|Java/Javascript/Typescript|✔/✔/✔|
 
 ---
 
