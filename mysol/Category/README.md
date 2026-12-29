@@ -824,7 +824,7 @@ Cspiration Category:
 |206|Reverse Linked List|Easy||Java/Javascript/Typescript|Done/Done/Done|
 |141|Linked List Cycle|Easy||Java/Javascript|Done/|
 |24|Swap Nodes in Pairs|Medium||Java/Javascript/Typescript|Done/Done/Done|
-|328|Odd Even Linked List|Easy||Java/Javascript/Typescript|Done/Done/Done|
+|328|Odd Even Linked List|Medium||Java/Javascript/Typescript|Done/Done/Done|
 |92|Reverse Linked List II|Medium||Java/Javascript/Typescript|Done/Done/Done|
 |237|Delete Node in a Linked List|Easy||Java/Javascript||
 |19|Remove Nth Node From End of List|Medium||Java/Javascript/Typescript|Done/Done/Done|
@@ -1010,7 +1010,7 @@ Cspiration Category:
 |:-------:|:--------------|:------:|:---:|:---------:|:-------------:|
 |基础||||||
 |261|Graph Valid Tree|Medium||Java/Javascript||
-|323|Number of Connected Components in an Undirected Graph|Medium||Java/Javascript||
+|323|Number of Connected Components in an Undirected Graph|Medium||Java/Javascript/Typescript|Done/Done/Done|
 |305|Number of Islands II|Hard||Java/Javascript||
 
 ### 17. Trie
