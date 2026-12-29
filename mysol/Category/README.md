@@ -1004,7 +1004,7 @@ Cspiration Category:
 |391|Perfect Rectangle|Hard|很少考|Java/Javascript||
 |223|Rectangle Area|Medium|很少考|Java/Javascript||
 
-### 16. Union FInd
+### 16. Union Find
 
 | No. | Problem       | Level  | Type | Language  | Completed|
 |:-------:|:--------------|:------:|:---:|:---------:|:-------------:|
