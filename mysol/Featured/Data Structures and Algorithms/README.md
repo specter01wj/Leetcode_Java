@@ -218,6 +218,7 @@ By Jin Wang
 |323|**Number of Connected Components in an Undirected Graph**|🟡 Medium|Java/Javascript/Typescript|✔/✔/✔|
 |695|**Max Area of Island**|🟡 Medium|Java/Javascript/Typescript|✔/✔/✔|
 |2368|**Reachable Nodes With Restrictions**|🟡 Medium|Java/Javascript/Typescript|✔/✔/✔|
+|Graphs - BFS|||||
 
 ---
 
