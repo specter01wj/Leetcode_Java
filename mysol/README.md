@@ -713,6 +713,7 @@ By Jin Wang
 |2336|**Smallest Number in Infinite Set**|Medium|Java/Javascript/Typescript|Done/Done/Done|
 |2342|**Max Sum of a Pair With Equal Sum of Digits**|Medium|Java/Javascript/Typescript|Done/Done/Done|
 |2352|**Equal Row and Column Pairs**|Medium|Java/Javascript/Typescript|Done/Done/Done|
+|2368|**Reachable Nodes With Restrictions**|Medium|Java/Javascript/Typescript|Done/Done/Done|
 |2390|**Removing Stars From a String**|Medium|Java/Javascript/Typescript|Done/Done/Done|
 |2434|**Using a Robot to Print the Lexicographically Smallest String**|Medium|Java/Javascript/Typescript|Done/Done/Done|
 |2462|**Total Cost to Hire K Workers**|Medium|Java/Javascript/Typescript|Done/Done/Done|

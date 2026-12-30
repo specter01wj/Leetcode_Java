@@ -767,6 +767,7 @@ Cspiration Category:
 |1557|Minimum Number of Vertices to Reach All Nodes|Medium||Java/Javascript/Typescript|Done/Done/Done|
 |1971|Find if Path Exists in Graph|Easy||Java/Javascript/Typescript|Done/Done/Done|
 |2236|Root Equals Sum of Children|Easy||Java/Javascript/Typescript|Done/Done/Done|
+|2368|Reachable Nodes With Restrictions|Medium||Java/Javascript/Typescript|Done/Done/Done|
 
 
 ### 5. Backtracking
