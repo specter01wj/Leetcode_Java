@@ -1,36 +1,39 @@
 /**
- * @param {number[][]} grid
+ * @param {number} n
+ * @param {number[][]} edges
+ * @param {number[]} restricted
  * @return {number}
  */
-var maxAreaOfIsland = function(grid) {
-    const m = grid.length;
-    const n = grid[0].length;
-    const seen = Array.from({ length: m }, () => new Array(n).fill(false));
-    let ans = 0;
+var reachableNodes = function(n, edges, restricted) {
+    const graph = Array.from({ length: n }, () => []);
 
-    function dfs(row, col) {
-        if (row < 0 || row >= m ||
-            col < 0 || col >= n ||
-            grid[row][col] === 0 || seen[row][col]) {
-            return 0;
-        }
-
-        seen[row][col] = true;
-
-        let area = 1;
-
-        area += dfs(row - 1, col);
-        area += dfs(row + 1, col);
-        area += dfs(row, col - 1);
-        area += dfs(row, col + 1);
-
-        return area;
+    // Build the undirected graph
+    for (const [x, y] of edges) {
+        graph[x].push(y);
+        graph[y].push(x);
     }
 
-    for (let row = 0; row < m; row++) {
-        for (let col = 0; col < n; col++) {
-            if (grid[row][col] === 1 && !seen[row][col]) {
-                ans = Math.max(ans, dfs(row, col));
+    const seen = new Array(n).fill(false);
+
+    // Mark restricted nodes as visited
+    for (const node of restricted) {
+        seen[node] = true;
+    }
+
+    // Iterative DFS
+    const stack = [0];
+    seen[0] = true;
+
+    let ans = 0;
+
+    while (stack.length > 0) {
+        const node = stack.pop();
+        ans++;
+
+        for (const neighbor of graph[node]) {
+            if (!seen[neighbor]) {
+                seen[neighbor] = true;
+                stack.push(neighbor);
             }
         }
     }
@@ -40,29 +43,24 @@ var maxAreaOfIsland = function(grid) {
 
 // Test
 document.getElementById("title").innerHTML =
-    "695. Max Area of Island";
+    "2368. Reachable Nodes With Restrictions";
 
 let output = "";
 
 // Example 1
-const grid1 = [
-    [0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0],
-    [0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0],
-    [0, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0],
-    [0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 0, 0],
-    [0, 1, 0, 0, 1, 1, 0, 0, 1, 1, 1, 0, 0],
-    [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0],
-    [0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0],
-    [0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0]
-];
+const n1 = 7;
+const edges1 = [[0,1],[1,2],[3,1],[4,0],[0,5],[5,6]];
+const restricted1 = [4,5];
 
-output += `<b>Input:</b> grid = ${JSON.stringify(grid1)}<br>`;
-output += `<b>Output:</b> ${maxAreaOfIsland(grid1)}<br><br>`;
+output += `<b>Input:</b> n = ${n1}, edges = ${JSON.stringify(edges1)}, restricted = ${JSON.stringify(restricted1)}<br>`;
+output += `<b>Output:</b> ${reachableNodes(n1, edges1, restricted1)}<br><br>`;
 
 // Example 2
-const grid2 = [[0, 0, 0, 0, 0, 0, 0, 0]];
+const n2 = 7;
+const edges2 = [[0,1],[0,2],[0,5],[0,4],[3,2],[6,5]];
+const restricted2 = [4,2,1];
 
-output += `<b>Input:</b> grid = ${JSON.stringify(grid2)}<br>`;
-output += `<b>Output:</b> ${maxAreaOfIsland(grid2)}<br><br>`;
+output += `<b>Input:</b> n = ${n2}, edges = ${JSON.stringify(edges2)}, restricted = ${JSON.stringify(restricted2)}<br>`;
+output += `<b>Output:</b> ${reachableNodes(n2, edges2, restricted2)}<br><br>`;
 
 document.getElementById("output").innerHTML = output;
