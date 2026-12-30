@@ -1,33 +1,37 @@
 /**
- * @param {number} n
- * @param {number[][]} edges
+ * @param {number[][]} grid
  * @return {number}
  */
-var countComponents = function(n, edges) {
-    const graph = Array.from({ length: n }, () => []);
-
-    for (const [x, y] of edges) {
-        graph[x].push(y);
-        graph[y].push(x);
-    }
-
-    const seen = new Array(n).fill(false);
+var maxAreaOfIsland = function(grid) {
+    const m = grid.length;
+    const n = grid[0].length;
+    const seen = Array.from({ length: m }, () => new Array(n).fill(false));
     let ans = 0;
 
-    function dfs(node) {
-        for (const neighbor of graph[node]) {
-            if (!seen[neighbor]) {
-                seen[neighbor] = true;
-                dfs(neighbor);
-            }
+    function dfs(row, col) {
+        if (row < 0 || row >= m ||
+            col < 0 || col >= n ||
+            grid[row][col] === 0 || seen[row][col]) {
+            return 0;
         }
+
+        seen[row][col] = true;
+
+        let area = 1;
+
+        area += dfs(row - 1, col);
+        area += dfs(row + 1, col);
+        area += dfs(row, col - 1);
+        area += dfs(row, col + 1);
+
+        return area;
     }
 
-    for (let i = 0; i < n; i++) {
-        if (!seen[i]) {
-            ans++;
-            seen[i] = true;
-            dfs(i);
+    for (let row = 0; row < m; row++) {
+        for (let col = 0; col < n; col++) {
+            if (grid[row][col] === 1 && !seen[row][col]) {
+                ans = Math.max(ans, dfs(row, col));
+            }
         }
     }
 
@@ -36,22 +40,29 @@ var countComponents = function(n, edges) {
 
 // Test
 document.getElementById("title").innerHTML =
-    "323. Number of Connected Components in an Undirected Graph";
+    "695. Max Area of Island";
 
 let output = "";
 
 // Example 1
-const n1 = 5;
-const edges1 = [[0, 1], [1, 2], [3, 4]];
+const grid1 = [
+    [0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0],
+    [0, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 0, 0],
+    [0, 1, 0, 0, 1, 1, 0, 0, 1, 1, 1, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0]
+];
 
-output += `<b>Input:</b> n = ${n1}, edges = ${JSON.stringify(edges1)}<br>`;
-output += `<b>Output:</b> ${countComponents(n1, edges1)}<br><br>`;
+output += `<b>Input:</b> grid = ${JSON.stringify(grid1)}<br>`;
+output += `<b>Output:</b> ${maxAreaOfIsland(grid1)}<br><br>`;
 
 // Example 2
-const n2 = 5;
-const edges2 = [[0, 1], [1, 2], [2, 3], [3, 4]];
+const grid2 = [[0, 0, 0, 0, 0, 0, 0, 0]];
 
-output += `<b>Input:</b> n = ${n2}, edges = ${JSON.stringify(edges2)}<br>`;
-output += `<b>Output:</b> ${countComponents(n2, edges2)}<br><br>`;
+output += `<b>Input:</b> grid = ${JSON.stringify(grid2)}<br>`;
+output += `<b>Output:</b> ${maxAreaOfIsland(grid2)}<br><br>`;
 
 document.getElementById("output").innerHTML = output;
